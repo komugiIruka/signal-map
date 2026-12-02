@@ -1026,6 +1026,7 @@
         $('f-name').value = draft.name;
         $('f-red').value = draft.red;
         $('f-green').value = draft.green;
+        syncTimeline();
         $('editor-coords').textContent = '緯度 ' + draft.lat.toFixed(6) + ' ／ 経度 ' + draft.lng.toFixed(6);
         tlScale = tlScaleFor(draft.red + draft.green);
         syncTimeline();
