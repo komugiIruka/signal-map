@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers 静的アセット配信の設定（Workers Builds の `npx wrangler deploy` 用）
+  "name": "signal-map",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "."
+  }
+}
