@@ -417,6 +417,69 @@
       }
       .shared-loading { color: var(--ink-dim); font-size: 0.86rem; font-weight: 700; padding: 14px 6px; text-align: center; }
 
+      /* ---------- pedestrian green blink （青点滅） ---------- */
+      @keyframes ped-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
+      .sig-housing .lamp.blink, .row-lamps i.blink, .pm-dot.blink, .shared-lamps i.blink, .live-lamp.blink { animation: ped-blink 1s steps(1, end) infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .sig-housing .lamp.blink, .row-lamps i.blink, .pm-dot.blink, .shared-lamps i.blink, .live-lamp.blink { animation: none; }
+      }
+
+      /* ---------- live view ---------- */
+      #live-back {
+        position: fixed; inset: 0; z-index: 50; background: var(--page-bg);
+        display: none; flex-direction: column; overflow-y: auto;
+        padding: max(12px, env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+      }
+      #live-back.show { display: flex; }
+      .live-top { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 560px; margin: 0 auto; }
+      .live-top h2 { font-size: 1.05rem; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .live-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; width: 100%; max-width: 560px; margin: 0 auto; padding: 20px 0 16px; text-align: center; }
+      .live-housing { background: var(--housing); border: 1px solid #000; border-radius: 26px; padding: 20px 26px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow); }
+      .live-lamp { width: 118px; height: 118px; border-radius: 50%; background: #222a32; display: flex; align-items: center; justify-content: center; color: #3a444f; }
+      .live-lamp svg { width: 76px; height: 76px; display: block; }
+      .live-lamp.red.on { background: var(--red-dim); color: var(--red); box-shadow: 0 0 36px rgba(255,81,71,.5); }
+      .live-lamp.green.on { background: var(--green-dim); color: var(--green); box-shadow: 0 0 36px rgba(47,214,127,.45); }
+      .live-status { font-size: 1.35rem; font-weight: 800; min-height: 1.4em; }
+      .live-status.red { color: var(--red); }
+      .live-status.green { color: var(--green); }
+      .live-count { font-family: var(--mono); font-weight: 600; font-size: 5.4rem; line-height: 1; }
+      .live-count small { font-size: 1.3rem; color: var(--ink-dim); font-family: var(--sans); font-weight: 800; margin-left: 4px; }
+      .live-next { color: var(--ink-dim); font-weight: 700; font-size: 0.95rem; }
+      .live-bar { width: 100%; max-width: 420px; height: 12px; border-radius: 999px; background: var(--housing-2); border: 1px solid var(--panel-line); overflow: hidden; }
+      .live-bar i { display: block; height: 100%; transition: width .12s linear; }
+      .live-bar i.red { background: var(--red); }
+      .live-bar i.green { background: var(--green); }
+      .live-cycle { font-family: var(--mono); color: var(--ink-dim); font-size: 0.85rem; font-weight: 600; }
+      .live-adjust { width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+      .live-sec-title { font-size: 0.8rem; font-weight: 800; color: var(--ink-dim); }
+      .live-shift-row { display: flex; gap: 10px; }
+      .live-shift-row button { flex: 1; min-height: 58px; border-radius: 14px; border: 1px solid var(--panel-line); background: var(--housing-2); color: var(--ink); font-weight: 800; font-size: 1.08rem; padding: 8px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      .live-shift-row button:active { border-color: var(--amber); }
+      .live-shift-row button small { display: block; font-size: 0.72rem; color: var(--ink-dim); font-weight: 700; margin-top: 3px; }
+      .live-sync-row { display: flex; gap: 10px; }
+      .live-sync-row button { flex: 1; min-height: 66px; border-radius: 14px; border: 0; font-weight: 800; font-size: 1rem; padding: 10px 8px; line-height: 1.35; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      .live-sync-row button:active { filter: brightness(1.12); }
+      #btn-live-sync-red { background: var(--red); color: #fff; }
+      #btn-live-sync-green { background: var(--green); color: #062b18; }
+      #btn-live-drift { min-height: 74px; border-radius: 16px; border: 0; background: var(--amber); color: var(--amber-ink); font-weight: 800; font-size: 1.14rem; padding: 12px; line-height: 1.4; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      #btn-live-drift:active { filter: brightness(1.08); }
+      #btn-live-drift small { display: block; font-size: 0.78rem; font-weight: 700; opacity: .85; margin-top: 2px; }
+      #live-drift-result { min-height: 1.5em; text-align: center; font-weight: 800; font-size: 0.92rem; color: var(--amber); line-height: 1.5; }
+      .live-note { color: var(--ink-dim); font-size: 0.78rem; line-height: 1.65; font-weight: 500; margin: 0; }
+      .live-foot { width: 100%; max-width: 560px; margin: 14px auto 0; }
+      .btn-live-open { width: 100%; margin: 0 0 14px; background: var(--housing-2); color: var(--ink); border: 1px solid var(--amber); border-radius: 12px; font-weight: 800; font-size: 0.98rem; padding: 13px; min-height: 50px; }
+      .btn-live-open:active { background: rgba(246,189,69,.14); }
+
+      /* ---------- help sheet ---------- */
+      .help-sec { margin-bottom: 18px; }
+      .help-sec h3 { font-size: 0.98rem; margin: 0 0 8px; display: flex; gap: 9px; align-items: center; }
+      .help-sec h3 .hnum { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--amber); color: var(--amber-ink); font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+      .help-sec ol { margin: 0; padding-left: 1.35em; }
+      .help-sec li, .help-sec p { font-size: 0.88rem; line-height: 1.75; font-weight: 500; }
+      .help-sec li { margin-bottom: 4px; }
+      .help-sec p { margin: 0; }
+      .help-sec .warn { border: 1px solid rgba(246,189,69,.45); background: rgba(246,189,69,.08); border-radius: 12px; padding: 10px 12px; }
+
       @media (max-width: 759px) {
         #add-banner { top: calc(max(10px, env(safe-area-inset-top)) + 116px); }
         .view-tabs { flex: 1 1 100%; justify-content: center; }
@@ -460,6 +523,7 @@
       </div>
       <div class="top-actions">
         <button class="chip-btn" id="btn-locate" type="button">◎ 現在地</button>
+        <button class="chip-btn" id="btn-help" type="button">使い方</button>
         <button class="chip-btn" id="btn-data" type="button">データ</button>
       </div>
     </div>
@@ -486,6 +550,7 @@
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editor-title">
         <h2 id="editor-title">信号機を設置</h2>
         <div class="coords" id="editor-coords"></div>
+        <button type="button" class="btn-live-open" id="btn-live-open" style="display:none;">▶ ライブ表示（今の色とカウントダウンを大きく表示）</button>
 
         <div class="field">
           <label for="f-name">名前</label>
@@ -589,6 +654,7 @@
           <div class="sm"><small>公開日</small><b id="shared-date" style="font-family:var(--sans); font-size:0.85rem;">—</b></div>
         </div>
         <p class="hint" id="shared-note">みんなのマップの信号はそのままでは編集できません。自分のマップにコピーすると、名前や秒数を自由に変えられます。</p>
+        <button type="button" class="btn-live-open" id="btn-shared-live" style="margin-top:2px;">▶ ライブ表示（今の色とカウントダウンを大きく表示）</button>
         <div class="sheet-actions">
           <button type="button" class="btn-danger" id="btn-shared-remove" style="display:none;">公開を取り消す</button>
           <button type="button" class="btn-ghost" id="btn-shared-close">閉じる</button>
@@ -610,6 +676,114 @@
         <input type="file" id="file-import" accept="application/json,.json" style="display:none;" />
         <div class="sheet-actions">
           <button type="button" class="btn-ghost" id="btn-data-close" style="flex:1;">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- live view -->
+    <div id="live-back" role="dialog" aria-modal="true" aria-labelledby="live-name">
+      <div class="live-top">
+        <h2 id="live-name">信号機</h2>
+        <button type="button" class="chip-btn" id="btn-live-edit" style="display:none;">編集</button>
+        <button type="button" class="chip-btn" id="btn-live-close">✕ 閉じる</button>
+      </div>
+      <div class="live-main">
+        <div class="live-housing" aria-hidden="true">
+          <div class="live-lamp red" id="live-lamp-red"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="4.2" r="2.3" fill="currentColor" stroke="none" /><path d="M12 7v6.2M12 9.6 8.8 11.8M12 9.6l3.2 2.2M12 13.2 9.4 19.4M12 13.2l2.6 6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="live-lamp green" id="live-lamp-green"><svg viewBox="0 0 24 24" fill="none"><circle cx="13.4" cy="4.2" r="2.3" fill="currentColor" stroke="none" /><path d="M12.8 7.2 11.4 12l3.1 2.3 1.1 5M11.4 12l-3.3 1.9-1.3 4.6M12.6 8.8l2.9 1.7 2.9-.6M11.9 9.6 9.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        </div>
+        <div class="live-status" id="live-status">—</div>
+        <div class="live-count"><span id="live-count-num">—</span><small>秒</small></div>
+        <div class="live-next" id="live-next"></div>
+        <div class="live-bar"><i id="live-bar-fill"></i></div>
+        <div class="live-cycle" id="live-cycle"></div>
+      </div>
+      <div class="live-adjust" id="live-adjust">
+        <div class="live-sec-title">微調整 — 実物と見比べて、その場で合わせる（押すとすぐ保存されます）</div>
+        <div class="live-shift-row">
+          <button type="button" id="btn-live-minus">−1秒<small>予測を1秒遅らせる</small></button>
+          <button type="button" id="btn-live-plus">＋1秒<small>予測を1秒早める</small></button>
+        </div>
+        <div class="live-sync-row">
+          <button type="button" id="btn-live-sync-red">今ちょうど<br />赤になった</button>
+          <button type="button" id="btn-live-sync-green">今ちょうど<br />青になった</button>
+        </div>
+        <button type="button" id="btn-live-drift">実際は今変わった！<small>実物が変わった瞬間に押すと、予測とのずれを測って自動で補正します</small></button>
+        <div id="live-drift-result" role="status"></div>
+      </div>
+      <div class="live-adjust" id="live-shared-box" style="display:none;">
+        <p class="live-note">みんなのマップの信号は、ここでは調整できません。自分のマップにコピーすると、微調整や再同期ができるようになります。</p>
+        <button type="button" class="btn-share-primary" id="btn-live-copy" style="width:100%;">自分のマップにコピー</button>
+      </div>
+      <div class="live-foot">
+        <p class="live-note">青の残りが少なくなると、歩行者信号と同じように緑ランプが点滅します（青点滅＝渡り始めない目安）。横断するときは、必ず実際の信号を見てください。</p>
+      </div>
+    </div>
+
+    <!-- help sheet -->
+    <div class="sheet-back" id="help-back">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <h2 id="help-title">使い方</h2>
+        <p class="hint" style="margin-bottom:16px;">おすすめの順番で、信号の設置から合わせ込みまでを案内します。</p>
+
+        <div class="help-sec">
+          <h3><span class="hnum">1</span>信号を設置する</h3>
+          <ol>
+            <li>画面下のパネルで「＋ 信号を追加」を押します。</li>
+            <li>地図をタップして、信号のある場所を選んでください（地図が表示できない環境では、現在地に置けます）。</li>
+            <li>名前を入れて、まずは大まかな秒数で「保存する」を押します。秒数はあとから合わせ込めます。</li>
+          </ol>
+        </div>
+
+        <div class="help-sec">
+          <h3><span class="hnum">2</span>実測ボタンで測る</h3>
+          <ol>
+            <li>信号の編集画面で「実物を見て測る」タブを開きます。</li>
+            <li>本物の信号を見て、色が変わった瞬間に「赤になった」「青になった」の大きなボタンを押します。<strong>どちらの色からでも</strong>測り始められます。</li>
+            <li>合計3回押すと、赤と青の秒数とタイミングが自動で設定されます。そのまま「保存する」を押してください。</li>
+            <li>ボタンは信号を見ながら片手で押せる大きさです。今押すべきボタンだけが光り、もう一方は押せないので、誤タップしません。</li>
+          </ol>
+        </div>
+
+        <div class="help-sec">
+          <h3><span class="hnum">3</span>タイムラインで秒数を調整する</h3>
+          <ol>
+            <li>編集画面の「数値で入力」にあるタイムラインは、1周期（赤＋青）を1本のバーで表しています。</li>
+            <li><strong>白いツマミ</strong>を左右にドラッグすると、青の開始位置が動き、赤と青の配分が変わります（全体の長さはそのまま）。</li>
+            <li><strong>黄色いツマミ</strong>を右にドラッグすると全体が伸びて、増えた分は青に加算されます（赤は固定）。</li>
+            <li>数字入力とも連動します。ツマミは矢印キーでも調整できます。</li>
+          </ol>
+        </div>
+
+        <div class="help-sec">
+          <h3><span class="hnum">4</span>ライブ表示で微調整する（合わせ込みのコツ）</h3>
+          <ol>
+            <li>信号を選んで「ライブ表示」を開くと、今の色と次の切り替えまでのカウントダウンが大きく表示されます。スマホを実物の信号と見比べてください。</li>
+            <li>予測が少しだけ早い・遅いときは「−1秒」「＋1秒」で1秒ずつ寄せます。</li>
+            <li>実物が変わった瞬間に「今ちょうど赤になった／青になった」を押すと、その瞬間にぴったり再同期できます。</li>
+            <li>「実際は今変わった！」は、実物が切り替わった瞬間に押すボタンです。予測とのずれ（何秒早かった／遅かったか）を測って、自動で補正します。1周期待ってもう一度押すと、さらに正確になります。</li>
+            <li>青の残りが少なくなると緑ランプが点滅します（青点滅）。点滅し始めたら、渡り始めない目安にしてください。</li>
+          </ol>
+        </div>
+
+        <div class="help-sec">
+          <h3><span class="hnum">5</span>みんなのマップに公開する</h3>
+          <ol>
+            <li>信号の編集画面の下にある「みんなのマップに公開する」を押すと、その信号だけが共有サーバーに公開されます。公開は信号ごとです。</li>
+            <li>画面上のタブで「みんなのマップ」に切り替えると、全ユーザーの公開信号が見られます。</li>
+            <li>他の人の信号はそのままでは編集できません。「自分のマップにコピー」すると、自分の信号として調整できます。自分が公開した信号は、いつでも取り消せます。</li>
+          </ol>
+        </div>
+
+        <div class="help-sec">
+          <h3><span class="hnum">6</span>注意点</h3>
+          <div class="warn">
+            <p>実際の信号には、時間帯で周期が変わるもの、交通量で変わる感応式、押しボタン式などがあります。そういう信号は周期そのものが一定ではないため、このアプリの固定周期の予測とは<strong>完全には同期できません</strong>。よく通る時間帯に合わせて調整するのがおすすめです。また、歩行者信号の青点滅の長さは信号ごとに違うため、このアプリでは青の最後の数秒を点滅表示にしています（あくまで目安です）。</p>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="btn-ghost" id="btn-help-close" style="flex:1;">閉じる</button>
         </div>
       </div>
     </div>
@@ -782,6 +956,9 @@
         if (t < sig.red) return { color: 'red', remain: sig.red - t };
         return { color: 'green', remain: cycle - t };
       }
+      // Pedestrian 青点滅： green phase, last few seconds blink. Display-only; data stays 2-phase.
+      function blinkWindow(sig) { return Math.min(5, sig.green * 0.4); }
+      function isBlinking(sig, ph) { return !!ph && ph.color === 'green' && ph.remain <= blinkWindow(sig); }
 
       /* ================= state ================= */
       var TOKYO_STATION = { lat: 35.681236, lng: 139.767125 };
@@ -1147,6 +1324,7 @@
         if (mk) {
           mk.red.classList.toggle('on', ph.color === 'red');
           mk.green.classList.toggle('on', ph.color === 'green');
+          mk.green.classList.toggle('blink', isBlinking(sig, ph));
           mk.count.textContent = remain + '秒';
           mk.count.style.color = ph.color === 'red' ? '#ff8d86' : '#7de8ae';
         }
@@ -1154,6 +1332,7 @@
         if (rw) {
           rw.red.classList.toggle('on', ph.color === 'red');
           rw.green.classList.toggle('on', ph.color === 'green');
+          rw.green.classList.toggle('blink', isBlinking(sig, ph));
           rw.count.textContent = remain;
           rw.next.textContent = ph.color === 'red' ? '秒後に青' : '秒後に赤';
         }
@@ -1178,7 +1357,7 @@
         }
         var ph = phaseAt(sig, now || Date.now());
         var remain = Math.max(0, Math.ceil(ph.remain));
-        dot.className = 'pm-dot ' + ph.color;
+        dot.className = 'pm-dot ' + ph.color + (isBlinking(sig, ph) ? ' blink' : '');
         txt.innerHTML = '';
         var nameSpan = document.createElement('span');
         nameSpan.textContent = sig.name + ' ';
@@ -1245,14 +1424,16 @@
             var sph = phaseAt(sh, now);
             $('sh-lamp-red').classList.toggle('on', sph.color === 'red');
             $('sh-lamp-green').classList.toggle('on', sph.color === 'green');
+            $('sh-lamp-green').classList.toggle('blink', isBlinking(sh, sph));
           }
         }
+        if (liveOpen) paintLive(now);
         if (measure.step === 1 || measure.step === 2) {
           var el = (now - measure.lastTap) / 1000;
           $('measure-live').innerHTML = el.toFixed(1) + ' <small>秒 経過</small>';
         }
       }
-      setInterval(tick, 200);
+      setInterval(tick, 100);
 
       /* ================= editor ================= */
       var editorOpen = false;
@@ -1707,6 +1888,7 @@
           if (preset && isFinite(preset.lat)) { draft.lat = preset.lat; draft.lng = preset.lng; draft.moved = true; }
           $('editor-title').textContent = '信号機を編集';
           $('btn-delete').style.display = '';
+          $('btn-live-open').style.display = '';
           $('reposition-row').style.display = '';
         } else {
           draft = {
@@ -1718,6 +1900,7 @@
           };
           $('editor-title').textContent = '信号機を設置';
           $('btn-delete').style.display = 'none';
+          $('btn-live-open').style.display = 'none';
           $('reposition-row').style.display = 'none';
         }
         $('f-name').value = draft.name;
@@ -1807,6 +1990,121 @@
         enterPickMode(id);
       });
 
+      /* ================= live view ================= */
+      var liveOpen = false;
+      var liveKind = 'local'; // 'local' | 'shared'
+      var liveId = null;
+      function liveSig() {
+        if (!liveId) return null;
+        return liveKind === 'shared' ? findSharedById(liveId) : findLocal(liveId);
+      }
+      function openLive(kind, id) {
+        var sig = kind === 'shared' ? findSharedById(id) : findLocal(id);
+        if (!sig) return;
+        liveKind = kind; liveId = id;
+        $('live-name').textContent = sig.name;
+        $('live-adjust').style.display = kind === 'local' ? '' : 'none';
+        $('live-shared-box').style.display = kind === 'shared' ? '' : 'none';
+        $('btn-live-edit').style.display = kind === 'local' ? '' : 'none';
+        $('live-drift-result').textContent = '';
+        liveOpen = true;
+        $('live-back').classList.add('show');
+        paintLive(Date.now());
+      }
+      function closeLive() {
+        liveOpen = false; liveId = null;
+        $('live-back').classList.remove('show');
+      }
+      function paintLive(now) {
+        var sig = liveSig(); if (!sig) return;
+        var ph = phaseAt(sig, now);
+        var blinking = isBlinking(sig, ph);
+        $('live-lamp-red').classList.toggle('on', ph.color === 'red');
+        var lg = $('live-lamp-green');
+        lg.classList.toggle('on', ph.color === 'green');
+        lg.classList.toggle('blink', blinking);
+        var st = $('live-status');
+        st.textContent = ph.color === 'red' ? '赤信号' : (blinking ? '青点滅 — 渡り始めないで' : '青信号');
+        st.className = 'live-status ' + ph.color;
+        $('live-count-num').textContent = String(Math.max(0, Math.ceil(ph.remain)));
+        $('live-next').textContent = ph.color === 'red' ? '次は青に変わります' : '次は赤に変わります';
+        var dur = ph.color === 'red' ? sig.red : sig.green;
+        var fill = $('live-bar-fill');
+        fill.style.width = (dur > 0 ? clamp(ph.remain / dur * 100, 0, 100) : 0) + '%';
+        fill.className = ph.color;
+        $('live-cycle').textContent = '赤 ' + fmtSec(sig.red) + '秒 ／ 青 ' + fmtSec(sig.green) + '秒 ／ 1周期 ' + fmtSec(sig.red + sig.green) + '秒';
+      }
+      function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+      function liveAfterChange(sig, msg) {
+        save();
+        if (draft && draft.id === sig.id) draft.anchor = sig.anchor;
+        renderList();
+        paintLive(Date.now());
+        if (msg) $('live-drift-result').textContent = msg;
+      }
+      $('btn-live-close').addEventListener('click', closeLive);
+      $('btn-live-open').addEventListener('click', function () { if (draft && draft.id) openLive('local', draft.id); });
+      $('btn-live-edit').addEventListener('click', function () {
+        var id = liveId; closeLive();
+        if (id) openEditor(id);
+      });
+      $('btn-shared-live').addEventListener('click', function () {
+        if (!sharedDetailId) return;
+        var id = sharedDetailId;
+        closeSharedDetail();
+        openLive('shared', id);
+      });
+      $('btn-live-copy').addEventListener('click', function () {
+        if (liveKind !== 'shared' || !liveId) return;
+        var id = liveId;
+        closeLive();
+        copySharedToLocal(id);
+      });
+      $('btn-live-minus').addEventListener('click', function () {
+        var sig = liveSig(); if (!sig || liveKind !== 'local') return;
+        sig.anchor += 1000; // move every predicted change 1s later
+        buzz(15);
+        liveAfterChange(sig, '予測を1秒遅らせました');
+      });
+      $('btn-live-plus').addEventListener('click', function () {
+        var sig = liveSig(); if (!sig || liveKind !== 'local') return;
+        sig.anchor -= 1000; // move every predicted change 1s earlier
+        buzz(15);
+        liveAfterChange(sig, '予測を1秒早めました');
+      });
+      $('btn-live-sync-red').addEventListener('click', function () {
+        var sig = liveSig(); if (!sig || liveKind !== 'local') return;
+        sig.anchor = Date.now();
+        buzz(25);
+        liveAfterChange(sig, '今この瞬間から「赤」で合わせ直しました');
+      });
+      $('btn-live-sync-green').addEventListener('click', function () {
+        var sig = liveSig(); if (!sig || liveKind !== 'local') return;
+        sig.anchor = Date.now() - sig.red * 1000;
+        buzz(25);
+        liveAfterChange(sig, '今この瞬間から「青」で合わせ直しました');
+      });
+      $('btn-live-drift').addEventListener('click', function () {
+        var sig = liveSig(); if (!sig || liveKind !== 'local') return;
+        var now = Date.now();
+        var cycle = sig.red + sig.green;
+        var t = (((now - sig.anchor) / 1000) % cycle + cycle) % cycle; // seconds since predicted red start
+        // nearest predicted boundary: red start (0 / cycle) or green start (red)
+        var bounds = [0, sig.red, cycle];
+        var best = 0, bestAbs = Infinity;
+        bounds.forEach(function (b) {
+          var d = t - b;
+          if (Math.abs(d) < bestAbs) { bestAbs = Math.abs(d); best = d; }
+        });
+        sig.anchor += Math.round(best * 1000);
+        buzz(35);
+        var msg;
+        if (bestAbs < 0.2) msg = 'ほぼずれていませんでした（ずれ ' + bestAbs.toFixed(1) + '秒）';
+        else if (best > 0) msg = '実際は予測より約 ' + bestAbs.toFixed(1) + ' 秒遅く変わりました → 自動で補正しました';
+        else msg = '実際は予測より約 ' + bestAbs.toFixed(1) + ' 秒早く変わりました → 自動で補正しました';
+        liveAfterChange(sig, msg);
+      });
+
       /* ================= pick mode (tap the map to place) ================= */
       function enterPickMode(targetId) {
         if (mapUnavailable) {
@@ -1882,7 +2180,11 @@
       }
       $('btn-locate').addEventListener('click', function () { locate(true); });
 
-      /* ================= data sheet ================= */
+      /* ================= help + data sheets ================= */
+      $('btn-help').addEventListener('click', function () { $('help-back').classList.add('show'); });
+      $('btn-help-close').addEventListener('click', function () { $('help-back').classList.remove('show'); });
+      $('help-back').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('show'); });
+
       $('btn-data').addEventListener('click', function () { $('data-back').classList.add('show'); });
       $('btn-data-close').addEventListener('click', function () { $('data-back').classList.remove('show'); });
       $('data-back').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('show'); });
