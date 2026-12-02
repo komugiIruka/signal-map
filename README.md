@@ -7,3 +7,8 @@
 - 秒数は数値入力、または本物の信号を見ながらボタンで実測
 - データは各自のブラウザ（localStorage）に保存。ログイン・データベース不要
 - 静的サイト（`index.html` 1ファイル）なので Cloudflare Pages / Workers にそのまま置ける
+
+## デプロイ
+
+Cloudflare Workers Builds と Git 連携済み。`main` ブランチに push すると自動でデプロイされます。
+公開URL: https://signal-map.mario-yuto-2005.workers.dev
