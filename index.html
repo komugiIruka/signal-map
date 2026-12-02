@@ -204,6 +204,47 @@
         border-radius: 8px; padding: 8px 10px; font-size: 1.15rem; font-family: var(--mono); font-weight: 600;
       }
       .sec-box .unit { font-size: 0.72rem; color: var(--ink-dim); font-weight: 700; margin-top: 4px; }
+      /* ---------- timeline slider ---------- */
+      .timeline-box { background: var(--housing-2); border: 1px solid var(--panel-line); border-radius: 14px; padding: 12px 12px 10px; margin-bottom: 14px; }
+      .timeline-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+      .timeline-head .tl-title { font-size: 0.82rem; font-weight: 800; color: var(--ink-dim); }
+      .timeline-head .tl-total { font-family: var(--mono); font-size: 0.82rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+      .timeline-head .tl-total b { color: var(--amber); }
+      #tl-track { position: relative; height: 44px; border-radius: 10px; background: #0b0f13; border: 1px solid var(--panel-line); overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+      #tl-red-seg { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); border-radius: 10px 0 0 10px; opacity: .92; }
+      #tl-green-seg { position: absolute; top: 0; bottom: 0; background: var(--green); border-radius: 0 10px 10px 0; opacity: .92; }
+      #tl-red-seg span, #tl-green-seg span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 0.78rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); pointer-events: none; white-space: nowrap; overflow: hidden; }
+      #tl-green-seg span { color: #062b18; text-shadow: none; }
+      .tl-handle { position: absolute; top: 50%; width: 38px; height: 62px; transform: translate(-50%, -50%); z-index: 3; display: flex; align-items: center; justify-content: center; cursor: ew-resize; touch-action: none; }
+      .tl-handle::before { content: ""; width: 24px; height: 40px; background: #fff; border: 2px solid #111; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.55); display: block; }
+      .tl-handle::after { content: ""; position: absolute; width: 2px; height: 16px; background: #111; border-radius: 2px; box-shadow: 4px 0 0 #111, -4px 0 0 #111; opacity: .55; }
+      .tl-handle.mid { z-index: 4; }
+      .tl-handle.end::before { background: var(--amber); }
+      .tl-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-dim); margin-top: 7px; font-weight: 600; }
+      .tl-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 0.74rem; font-weight: 700; color: var(--ink-dim); line-height: 1.5; }
+      .tl-legend b { color: var(--ink); }
+      .tl-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: 1px; margin-right: 4px; }
+      /* measure 2 buttons — LARGE, one-handed, look-away friendly */
+      .measure-btns { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+      .measure-btns button { position: relative; width: 100%; border: 0; border-radius: 20px; padding: 18px 16px; font-weight: 800; line-height: 1.25; min-height: 96px; display: flex; align-items: center; gap: 14px; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      .measure-btns button:active { transform: scale(.985); filter: brightness(1.12); }
+      .measure-btns button .mb-lamp { flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.3); }
+      .measure-btns button .mb-lamp::after { content: ""; width: 26px; height: 26px; border-radius: 50%; display: block; }
+      .measure-btns button .mb-main { flex: 1; min-width: 0; }
+      .measure-btns button .mb-title { display: block; font-size: 1.45rem; letter-spacing: .02em; line-height: 1.15; }
+      .measure-btns button small { display: block; font-size: 0.82rem; font-weight: 700; opacity: .88; margin-top: 4px; }
+      .measure-btns button .mb-arrow { flex: none; font-size: 1.3rem; font-weight: 800; opacity: .75; }
+      #btn-measure-red { background: var(--red); color: #fff; box-shadow: 0 6px 20px rgba(255,81,71,.4); }
+      #btn-measure-red .mb-lamp::after { background: var(--red); box-shadow: 0 0 10px rgba(255,81,71,.9); }
+      #btn-measure-green { background: var(--green); color: #062b18; box-shadow: 0 6px 20px rgba(47,214,127,.35); }
+      #btn-measure-green .mb-lamp::after { background: var(--green); box-shadow: 0 0 10px rgba(47,214,127,.9); }
+      #btn-measure-green .mb-lamp { background: rgba(255,255,255,.95); }
+      .measure-btns button:disabled { opacity: .28; filter: grayscale(.55); box-shadow: none; transform: none; }
+      .measure-btns button.next { outline: 4px solid #fff; outline-offset: 3px; animation: mb-pulse 1.1s ease-in-out infinite; }
+      @keyframes mb-pulse { 0%,100% { outline-color: rgba(255,255,255,.95); } 50% { outline-color: rgba(255,255,255,.35); } }
+      @media (prefers-reduced-motion: reduce) { .measure-btns button.next { animation: none; } }
+      #btn-measure-reset { width: 100%; margin-top: 14px; background: transparent; color: var(--ink-dim); border: 1px solid var(--panel-line); border-radius: 12px; padding: 12px; font-weight: 800; font-size: 0.9rem; min-height: 48px; display: none; }
+      #btn-measure-reset.show { display: block; }
       .seg { display: flex; background: var(--housing-2); border: 1px solid var(--panel-line); border-radius: 11px; padding: 3px; gap: 3px; margin-bottom: 14px; }
       .seg button {
         flex: 1; border: 0; border-radius: 8px; background: transparent; color: var(--ink-dim);
@@ -328,6 +369,17 @@
         </div>
 
         <div id="numeric-box">
+          <div class="timeline-box" id="timeline-box">
+            <div class="timeline-head"><span class="tl-title">1周期タイムライン — ドラッグで調整</span><span class="tl-total" id="tl-total"></span></div>
+            <div id="tl-track" aria-label="赤と青のタイムライン">
+              <div id="tl-red-seg"><span id="tl-red-label"></span></div>
+              <div id="tl-green-seg"><span id="tl-green-label"></span></div>
+              <div class="tl-handle mid" id="tl-handle-mid" role="slider" aria-label="青の開始位置（赤と青の境目）" aria-valuemin="1" aria-valuemax="300" tabindex="0" title="左右にドラッグ：赤と青の配分"></div>
+              <div class="tl-handle end" id="tl-handle-end" role="slider" aria-label="全体の長さ" aria-valuemin="2" aria-valuemax="600" tabindex="0" title="左右にドラッグ：全体の長さ（増えた分は青）"></div>
+            </div>
+            <div class="tl-scale"><span>0秒<br />赤の開始</span><span id="tl-scale-mid" style="text-align:center;"></span><span id="tl-scale-max" style="text-align:right;"></span></div>
+            <div class="tl-legend"><span><span class="dot" style="background:#fff;border:1px solid #111;"></span><b>白いツマミ</b>＝青の開始（配分）</span><span><span class="dot" style="background:var(--amber);"></span><b>黄色いツマミ</b>＝全体の終わり（伸ばすと青が増える）</span></div>
+          </div>
           <div class="sec-grid">
             <div class="sec-box red">
               <label for="f-red">赤の秒数</label>
@@ -357,9 +409,22 @@
             </div>
             <div id="measure-status">本物の信号を見ながら測ります</div>
             <div id="measure-live">— <small>秒</small></div>
-            <button type="button" id="btn-measure">赤になったらタップ</button>
+            <p class="hint" style="margin:2px 0 0;">信号が変わった瞬間に、下の大きなボタンを押してください。<strong style="color:var(--ink);">赤からでも青からでも</strong>始められます。片手で押せるよう、ボタンは大きく離して配置しています。今押すべきボタンだけが光ります。</p>
+            <div class="measure-btns">
+              <button type="button" id="btn-measure-red" aria-label="赤になった">
+                <span class="mb-lamp" aria-hidden="true"></span>
+                <span class="mb-main"><span class="mb-title">赤になった</span><small>赤に変わった瞬間に押す</small></span>
+                <span class="mb-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" id="btn-measure-green" aria-label="青になった">
+                <span class="mb-lamp" aria-hidden="true"></span>
+                <span class="mb-main"><span class="mb-title">青になった</span><small>青に変わった瞬間に押す</small></span>
+                <span class="mb-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
+            <button type="button" id="btn-measure-reset">↺ やり直す</button>
             <div class="measure-result" id="measure-result"></div>
-            <p class="hint" style="margin-top:10px;">赤になった瞬間→青になった瞬間→また赤になった瞬間、の順に3回タップすると、赤と青の秒数と位相がそのまま設定されます。</p>
+            <p class="hint" style="margin-top:10px;">例：青→赤→青 でも、赤→青→赤 でもOK。3回押すと両方の秒数とタイミングが自動で設定されます。途中で押すべき色以外は押せないので、誤タップしません。</p>
           </div>
         </div>
 
@@ -714,7 +779,9 @@
 
       /* ================= editor ================= */
       var editorOpen = false;
-      var measure = { step: 0, t0: 0, lastTap: 0, redSec: null, greenSec: null, anchor: null };
+      var measure = { step: 0, startColor: null, t0: 0, t1: 0, lastTap: 0, redSec: null, greenSec: null, anchor: null };
+      var tlScale = 150;
+      function tlScaleFor(total) { if (total <= 100) return 150; if (total <= 180) return 240; if (total <= 320) return 400; return Math.ceil((total + 80) / 30) * 30; }
 
       function paintMeasureLamps(color) {
         $('m-lamp-red').classList.toggle('on', color === 'red');
@@ -734,54 +801,88 @@
         }
       }
 
+      function updateMeasureButtons() {
+        var br = $('btn-measure-red'), bg = $('btn-measure-green');
+        if (!br || !bg) return;
+        br.disabled = false; bg.disabled = false;
+        br.classList.remove('next'); bg.classList.remove('next');
+        if (measure.step === 0) {
+          br.classList.add('next'); bg.classList.add('next');
+          $('btn-measure-reset').classList.remove('show');
+        } else if (measure.step === 1) {
+          // waiting for opposite color
+          if (measure.startColor === 'red') { br.disabled = true; bg.classList.add('next'); }
+          else { bg.disabled = true; br.classList.add('next'); }
+          $('btn-measure-reset').classList.add('show');
+        } else if (measure.step === 2) {
+          // waiting for start color again
+          if (measure.startColor === 'red') { bg.disabled = true; br.classList.add('next'); }
+          else { br.disabled = true; bg.classList.add('next'); }
+          $('btn-measure-reset').classList.add('show');
+        } else {
+          br.disabled = false; bg.disabled = false;
+          $('btn-measure-reset').classList.add('show');
+          $('btn-measure-reset').textContent = '↺ もう一度測る';
+          return;
+        }
+        if (measure.step !== 3) $('btn-measure-reset').textContent = '↺ やり直す';
+      }
       function resetMeasure() {
-        measure = { step: 0, t0: 0, lastTap: 0, redSec: null, greenSec: null, anchor: null };
-        $('measure-status').textContent = '本物の信号を見ながら測ります';
+        measure = { step: 0, startColor: null, t0: 0, t1: 0, lastTap: 0, redSec: null, greenSec: null, anchor: null };
+        $('measure-status').textContent = '本物の信号を見ながら測ります — 赤でも青でも、変わった方を押して開始';
         $('measure-live').innerHTML = '— <small>秒</small>';
-        var b = $('btn-measure');
-        b.textContent = '赤になったらタップ';
-        b.className = '';
-        b.id = 'btn-measure';
         $('measure-result').className = 'measure-result';
         $('measure-result').textContent = '';
         paintMeasureLamps(null);
+        updateMeasureButtons();
       }
-
-      $('btn-measure').addEventListener('click', function () {
+      function onMeasureTap(color) {
         var now = Date.now();
-        var b = $('btn-measure');
+        try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+        var other = color === 'red' ? 'green' : 'red';
+        var colorJa = color === 'red' ? '赤' : '青';
+        var otherJa = other === 'red' ? '赤' : '青';
         if (measure.step === 0) {
-          measure.step = 1; measure.t0 = now; measure.lastTap = now;
-          $('measure-status').textContent = '赤の時間を測っています…';
-          b.textContent = '青になったらタップ';
-          b.className = 'measuring-red';
-          paintMeasureLamps('red');
+          measure.step = 1; measure.startColor = color; measure.t0 = now; measure.lastTap = now;
+          $('measure-status').textContent = colorJa + 'の時間を測っています… 次は「' + otherJa + 'になった」を押して';
+          paintMeasureLamps(color);
         } else if (measure.step === 1) {
-          measure.redSec = Math.round((now - measure.t0) / 100) / 10;
+          if (color === measure.startColor) return;
+          measure.t1 = now;
+          var firstDur = Math.round((now - measure.t0) / 100) / 10;
+          if (measure.startColor === 'red') measure.redSec = firstDur; else measure.greenSec = firstDur;
           measure.step = 2; measure.lastTap = now;
-          $('measure-status').textContent = '青の時間を測っています…';
-          b.textContent = 'また赤になったらタップ';
-          b.className = 'measuring-green';
-          paintMeasureLamps('green');
+          $('measure-status').textContent = otherJa + 'の時間を測っています… 次は「' + colorJa + 'になった」を押して';
+          paintMeasureLamps(color);
         } else if (measure.step === 2) {
-          measure.greenSec = Math.round((now - measure.lastTap) / 100) / 10;
-          measure.anchor = measure.t0;
+          if (color !== measure.startColor) return;
+          var secondDur = Math.round((now - measure.t1) / 100) / 10;
+          if (color === 'red') {
+            // started red: second segment is green->? actually step2 tap is start color again, secondDur is opposite color duration
+            if (measure.startColor === 'red') measure.greenSec = secondDur;
+          }
+          if (measure.startColor === 'green') measure.redSec = secondDur;
+          if (measure.startColor === 'red') measure.anchor = measure.t0; else measure.anchor = measure.t1;
           measure.step = 3;
           $('measure-status').textContent = '計測できました！このまま保存できます';
           $('measure-live').innerHTML = '完了 <small>赤 ' + fmtSec(measure.redSec) + '秒 ／ 青 ' + fmtSec(measure.greenSec) + '秒</small>';
-          b.textContent = 'もう一度測る';
-          b.className = '';
           var r = $('measure-result');
           r.textContent = '赤 ' + fmtSec(measure.redSec) + '秒 ／ 青 ' + fmtSec(measure.greenSec) + '秒';
           r.className = 'measure-result show';
           $('f-red').value = measure.redSec;
           $('f-green').value = measure.greenSec;
-          draft.anchor = measure.anchor;
+          if (draft) draft.anchor = measure.anchor;
+          if (typeof syncTimeline === 'function') syncTimeline();
           paintMeasureLamps('red');
         } else {
           resetMeasure();
+          return;
         }
-      });
+        updateMeasureButtons();
+      }
+      $('btn-measure-red').addEventListener('click', function () { onMeasureTap('red'); });
+      $('btn-measure-green').addEventListener('click', function () { onMeasureTap('green'); });
+      $('btn-measure-reset').addEventListener('click', function () { resetMeasure(); });
 
       $('tab-numeric').addEventListener('click', function () { setTab('numeric'); });
       $('tab-measure').addEventListener('click', function () { setTab('measure'); });
@@ -794,6 +895,98 @@
         green = clamp(Math.round(green * 10) / 10, 1, 3600);
         return { red: red, green: green };
       }
+
+      /* ---------- timeline slider ---------- */
+      function syncTimeline() {
+        var secs = readSecInputs();
+        var track = $('tl-track'); if (!track || !secs) return;
+        var total = secs.red + secs.green;
+        // only grow the scale when the total approaches the edge; never shrink mid-drag (would make handles jump)
+        if (total > tlScale - 5) tlScale = total + 60;
+        var redPct = secs.red / tlScale * 100;
+        var totalPct = total / tlScale * 100;
+        var redSeg = $('tl-red-seg'), greenSeg = $('tl-green-seg');
+        redSeg.style.width = redPct + '%';
+        greenSeg.style.left = redPct + '%';
+        greenSeg.style.width = Math.max(0, totalPct - redPct) + '%';
+        $('tl-handle-mid').style.left = redPct + '%';
+        $('tl-handle-end').style.left = totalPct + '%';
+        $('tl-handle-mid').setAttribute('aria-valuenow', String(secs.red));
+        $('tl-handle-mid').setAttribute('aria-valuetext', '青の開始 ' + fmtSec(secs.red) + '秒');
+        $('tl-handle-end').setAttribute('aria-valuenow', String(total));
+        $('tl-red-label').textContent = totalPct > 12 ? '赤 ' + fmtSec(secs.red) + '秒' : (redPct > 8 ? fmtSec(secs.red) : '');
+        $('tl-green-label').textContent = (totalPct - redPct) > 10 ? '青 ' + fmtSec(secs.green) + '秒' : '';
+        $('tl-total').innerHTML = '合計 <b>' + fmtSec(total) + '秒</b>';
+        $('tl-scale-mid').innerHTML = '青の開始<br />' + fmtSec(secs.red) + '秒';
+        $('tl-scale-max').innerHTML = '最大 ' + fmtSec(tlScale) + '秒<br />合計 ' + fmtSec(total) + '秒';
+      }
+      function setSecsFromTimeline(red, green) {
+        red = clamp(Math.round(red * 2) / 2, 5, 3600);
+        green = clamp(Math.round(green * 2) / 2, 5, 3600);
+        $('f-red').value = red;
+        $('f-green').value = green;
+        syncTimeline();
+      }
+      (function initTimelineDrag() {
+        var track = $('tl-track'); if (!track) return;
+        var dragging = null; // 'mid' | 'end'
+        function timeFromClientX(clientX) {
+          var rect = track.getBoundingClientRect();
+          var ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
+          return ratio * tlScale;
+        }
+        function onMove(e) {
+          if (!dragging) return;
+          var secs = readSecInputs(); if (!secs) return;
+          var total = secs.red + secs.green;
+          var t = timeFromClientX(e.clientX);
+          if (dragging === 'mid') {
+            var newRed = clamp(Math.round(t * 2) / 2, 5, total - 5);
+            setSecsFromTimeline(newRed, total - newRed);
+          } else if (dragging === 'end') {
+            // allow extending the scale when dragging to the far right
+            var rect = track.getBoundingClientRect();
+            if (e.clientX > rect.right - 6 && t >= tlScale - 1) { tlScale += 60; }
+            var newTotal = clamp(Math.round(t * 2) / 2, secs.red + 5, 3600);
+            // extra / removed time goes to green, red stays fixed
+            setSecsFromTimeline(secs.red, newTotal - secs.red);
+          }
+          if (e.cancelable) e.preventDefault();
+        }
+        function onUp() { dragging = null; window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp); }
+        function startDrag(kind, e) {
+          dragging = kind;
+          window.addEventListener('pointermove', onMove, { passive: false });
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+          onMove(e);
+          if (e.cancelable) e.preventDefault();
+        }
+        $('tl-handle-mid').addEventListener('pointerdown', function (e) { startDrag('mid', e); });
+        $('tl-handle-end').addEventListener('pointerdown', function (e) { startDrag('end', e); });
+        // tapping/dragging on the track itself: near the boundary moves mid, near the end moves end
+        track.addEventListener('pointerdown', function (e) {
+          if (e.target === $('tl-handle-mid') || e.target === $('tl-handle-end')) return;
+          var secs = readSecInputs(); if (!secs) return;
+          var total = secs.red + secs.green;
+          var t = timeFromClientX(e.clientX);
+          var dMid = Math.abs(t - secs.red), dEnd = Math.abs(t - total);
+          startDrag(dEnd < dMid ? 'end' : 'mid', e);
+        });
+        // keyboard support for handles
+        function keyAdjust(kind, delta) {
+          var secs = readSecInputs(); if (!secs) return;
+          var total = secs.red + secs.green;
+          if (kind === 'mid') { var nr = clamp(secs.red + delta, 5, total - 5); setSecsFromTimeline(nr, total - nr); }
+          else { var nt = clamp(total + delta, secs.red + 5, 3600); setSecsFromTimeline(secs.red, nt - secs.red); }
+        }
+        $('tl-handle-mid').addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { keyAdjust('mid', -1); e.preventDefault(); } if (e.key === 'ArrowRight') { keyAdjust('mid', 1); e.preventDefault(); } });
+        $('tl-handle-end').addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { keyAdjust('end', -1); e.preventDefault(); } if (e.key === 'ArrowRight') { keyAdjust('end', 1); e.preventDefault(); } });
+        $('f-red').addEventListener('input', syncTimeline);
+        $('f-green').addEventListener('input', syncTimeline);
+        $('f-red').addEventListener('change', syncTimeline);
+        $('f-green').addEventListener('change', syncTimeline);
+      })();
 
       $('btn-sync-red').addEventListener('click', function () {
         draft.anchor = Date.now();
@@ -834,6 +1027,8 @@
         $('f-red').value = draft.red;
         $('f-green').value = draft.green;
         $('editor-coords').textContent = '緯度 ' + draft.lat.toFixed(6) + ' ／ 経度 ' + draft.lng.toFixed(6);
+        tlScale = tlScaleFor(draft.red + draft.green);
+        syncTimeline();
         resetMeasure();
         setTab('numeric');
         editorOpen = true;
