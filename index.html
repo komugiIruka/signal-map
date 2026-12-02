@@ -304,6 +304,83 @@
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+      /* ---------- view tabs (local / shared) ---------- */
+      #topbar { flex-wrap: wrap; }
+      .view-tabs {
+        display: flex; gap: 3px; background: var(--chip-bg); border: 1px solid var(--panel-line);
+        border-radius: 999px; padding: 3px; box-shadow: var(--shadow); order: 3; margin: 2px auto 0;
+      }
+      @media (min-width: 760px) { .view-tabs { order: 0; margin: 0; } }
+      .view-tab {
+        border: 0; background: transparent; color: var(--ink-dim); font-weight: 800; font-size: 0.84rem;
+        border-radius: 999px; padding: 8px 16px; min-height: 38px; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .view-tab .vt-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .55; flex: none; }
+      .view-tab.on { background: var(--amber); color: var(--amber-ink); }
+      .view-tab.on.shared-on { background: var(--blue-dot); color: #fff; }
+      .view-tab .vt-count { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; background: rgba(0,0,0,.22); border-radius: 999px; padding: 1px 7px; }
+      .view-tab.on .vt-count { background: rgba(0,0,0,.18); }
+
+      /* shared markers + rows */
+      .sig-marker.shared .sig-housing { outline: 2px solid var(--blue-dot); outline-offset: 1px; }
+      .sig-marker.shared.sel .sig-housing { outline-color: var(--amber); }
+      .sig-shared-badge {
+        font-size: 10px; font-weight: 800; line-height: 1; color: #fff; background: var(--blue-dot);
+        border-radius: 999px; padding: 3px 7px; box-shadow: 0 2px 6px rgba(0,0,0,.45);
+      }
+      .row-badge {
+        display: inline-block; font-size: 0.64rem; font-weight: 800; color: #fff; background: var(--blue-dot);
+        border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; white-space: nowrap;
+      }
+      .row-badge.stale { background: var(--amber); color: var(--amber-ink); }
+      .row-copy {
+        flex: none; border: 1px solid var(--panel-line); background: var(--housing-2); color: var(--ink);
+        border-radius: 9px; font-weight: 800; font-size: 0.76rem; padding: 8px 10px; min-height: 38px; white-space: nowrap;
+      }
+      .row-copy:active { border-color: var(--blue-dot); }
+      div.sig-row { cursor: pointer; }
+
+      /* ---------- share box in editor / shared detail ---------- */
+      .share-box { border: 1px solid rgba(61,155,255,.45); background: rgba(61,155,255,.09); border-radius: 14px; padding: 12px; margin-top: 16px; }
+      .share-box .sb-title { font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+      .share-box .sb-title::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--blue-dot); flex: none; }
+      .share-box .sb-status { font-size: 0.8rem; font-weight: 700; color: var(--ink-dim); margin-top: 5px; line-height: 1.6; }
+      .share-box .sb-status b { color: var(--ink); }
+      #btn-share-toggle {
+        width: 100%; margin-top: 10px; border: 0; border-radius: 12px; padding: 13px; min-height: 50px;
+        background: var(--blue-dot); color: #fff; font-weight: 800; font-size: 0.95rem;
+      }
+      #btn-share-toggle.unshare { background: transparent; color: var(--danger); border: 1px solid rgba(255,107,100,.4); }
+      .shared-lamps { display: flex; gap: 8px; justify-content: center; margin: 4px 0 12px; }
+      .shared-lamps .mh { background: var(--housing-2); border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 5px; }
+      .shared-lamps .mh i { width: 15px; height: 15px; border-radius: 50%; background: #2a323b; display: block; }
+      .shared-lamps .mh i.red.on { background: var(--red); box-shadow: 0 0 8px rgba(255,81,71,.8); }
+      .shared-lamps .mh i.green.on { background: var(--green); box-shadow: 0 0 8px rgba(47,214,127,.8); }
+      .shared-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+      .shared-meta .sm { background: var(--housing-2); border: 1px solid var(--panel-line); border-radius: 10px; padding: 9px 11px; }
+      .shared-meta .sm small { display: block; color: var(--ink-dim); font-size: 0.7rem; font-weight: 800; margin-bottom: 3px; }
+      .shared-meta .sm b { font-family: var(--mono); font-size: 0.95rem; font-weight: 600; }
+      .btn-share-primary { flex: 1; background: var(--blue-dot); color: #fff; border: 0; border-radius: 12px; font-weight: 800; font-size: 0.95rem; padding: 13px; min-height: 50px; }
+      #btn-share-toggle:disabled { opacity: .55; filter: grayscale(.3); }
+      .btn-share-primary:disabled, .btn-danger:disabled { opacity: .55; }
+      .shared-error {
+        border: 1px solid rgba(255,107,100,.5); background: rgba(255,81,71,.1);
+        border-radius: 12px; padding: 14px; margin: 6px 2px 10px; text-align: left;
+      }
+      .shared-error strong { display: block; font-size: 0.92rem; margin-bottom: 5px; color: var(--ink); }
+      .shared-error p { margin: 0 0 10px; font-size: 0.82rem; line-height: 1.65; color: var(--ink-dim); font-weight: 600; }
+      .shared-error button {
+        background: var(--ink); color: var(--housing); border: 0; border-radius: 999px;
+        font-weight: 800; font-size: 0.84rem; padding: 9px 16px; min-height: 40px;
+      }
+      .shared-loading { color: var(--ink-dim); font-size: 0.86rem; font-weight: 700; padding: 14px 6px; text-align: center; }
+
+      @media (max-width: 759px) {
+        #add-banner { top: calc(max(10px, env(safe-area-inset-top)) + 116px); }
+        .view-tabs { flex: 1 1 100%; justify-content: center; }
+        .view-tab { flex: 1; justify-content: center; }
+      }
       @media (max-width: 560px) {
         #panel { max-height: 44vh; }
         .brand { padding: 7px 9px; gap: 7px; }
@@ -332,6 +409,10 @@
         <span class="mini"><i class="r"></i><i class="g"></i></span>
         <h1>信号機マップ <span class="tag">Pages版</span></h1>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="マップの切り替え">
+        <button type="button" class="view-tab on" id="tab-local" role="tab" aria-selected="true"><span class="vt-dot"></span>自分のマップ<span class="vt-count" id="tab-local-count">0</span></button>
+        <button type="button" class="view-tab" id="tab-shared" role="tab" aria-selected="false"><span class="vt-dot"></span>みんなのマップ<span class="vt-count" id="tab-shared-count">0</span></button>
+      </div>
       <div class="top-actions">
         <button class="chip-btn" id="btn-locate" type="button">◎ 現在地</button>
         <button class="chip-btn" id="btn-data" type="button">データ</button>
@@ -345,7 +426,7 @@
 
     <section id="panel" aria-label="信号機リスト">
       <div id="panel-head">
-        <h2>信号機</h2><span class="count" id="sig-count"></span>
+        <h2 id="panel-title">自分の信号機</h2><span class="count" id="sig-count"></span>
         <button id="btn-add" type="button">＋ 信号を追加</button>
       </div>
       <div id="sig-list"></div>
@@ -428,6 +509,12 @@
           </div>
         </div>
 
+        <div class="share-box" id="share-box">
+          <div class="sb-title">みんなのマップに公開（共有サーバー）</div>
+          <div class="sb-status" id="share-status">保存した信号だけを、選んで共有サーバーに公開できます。公開しない信号は自分のマップだけに残ります。</div>
+          <button type="button" id="btn-share-toggle">↑ みんなのマップに公開する</button>
+        </div>
+
         <div class="sheet-actions">
           <button type="button" class="btn-danger" id="btn-delete" style="display:none;">削除</button>
           <button type="button" class="btn-ghost" id="btn-editor-cancel">キャンセル</button>
@@ -439,11 +526,34 @@
       </div>
     </div>
 
+    <!-- shared signal detail sheet (read-only) -->
+    <div class="sheet-back" id="shared-back">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shared-title">
+        <h2 id="shared-title">共有された信号機</h2>
+        <div class="coords" id="shared-coords"></div>
+        <div class="shared-lamps">
+          <span class="mh"><i class="red" id="sh-lamp-red"></i><i class="green" id="sh-lamp-green"></i></span>
+        </div>
+        <div class="shared-meta">
+          <div class="sm"><small>赤の秒数</small><b id="shared-red">—</b></div>
+          <div class="sm"><small>青の秒数</small><b id="shared-green">—</b></div>
+          <div class="sm"><small>1周期</small><b id="shared-cycle">—</b></div>
+          <div class="sm"><small>公開日</small><b id="shared-date" style="font-family:var(--sans); font-size:0.85rem;">—</b></div>
+        </div>
+        <p class="hint" id="shared-note">みんなのマップの信号はそのままでは編集できません。自分のマップにコピーすると、名前や秒数を自由に変えられます。</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn-danger" id="btn-shared-remove" style="display:none;">公開を取り消す</button>
+          <button type="button" class="btn-ghost" id="btn-shared-close">閉じる</button>
+          <button type="button" class="btn-share-primary" id="btn-shared-copy">自分のマップにコピー</button>
+        </div>
+      </div>
+    </div>
+
     <!-- data sheet -->
     <div class="sheet-back" id="data-back">
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="data-title">
         <h2 id="data-title">データの管理</h2>
-        <p class="hint">信号データはこのブラウザの localStorage に保存されます。ログインもデータベースも不要で、Cloudflare Pages のような静的ホスティングにそのまま置けます。端末を変えるときは書き出し／読み込みで移せます。</p>
+        <p class="hint">自分の信号データはこのブラウザの localStorage に保存されます。端末を変えるときは書き出し／読み込みで移せます。みんなのマップは同じドメインの共有サーバー（<span style="font-family:var(--mono);">/api/signals</span>）に保存され、全ユーザーの公開信号が表示されます。共有サーバーに接続できない環境では公開は行われません（書き出し対象は自分の信号です）。</p>
         <div class="data-btns">
           <button type="button" id="btn-export">データを書き出す（JSON）<small>信号の一覧をファイルに保存します</small></button>
           <button type="button" id="btn-import">データを読み込む（JSON）<small>書き出したファイルから復元します（今のデータと置き換え）</small></button>
@@ -466,7 +576,8 @@
 
       /* ================= storage ================= */
       var LS_KEY = 'signal-map-pages:v1';
-      var store = { signals: [], view: null };
+      var DEVICE_KEY = 'signal-map-deviceId:v1';
+      var store = { signals: [], deviceId: null, view: null };
       try {
         var raw = localStorage.getItem(LS_KEY);
         if (raw) {
@@ -474,9 +585,129 @@
           if (parsed && Array.isArray(parsed.signals)) store = parsed;
         }
       } catch (e) { /* storage unavailable: run in-memory only */ }
+      if (!Array.isArray(store.signals)) store.signals = [];
+      // deviceId: per-device id kept in localStorage (dedicated key + legacy store field)
+      function genDeviceId() {
+        try {
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+        } catch (e) {}
+        return 'dev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      }
+      var deviceId = null;
+      try { deviceId = localStorage.getItem(DEVICE_KEY); } catch (e) {}
+      if (!deviceId && store.deviceId) deviceId = store.deviceId;
+      if (!deviceId) deviceId = genDeviceId();
+      store.deviceId = deviceId;
+      // Remove legacy browser-only shared preview data: shared map is server-only now.
+      if ('shared' in store) { try { delete store.shared; } catch (e) { store.shared = undefined; } }
+      try { localStorage.setItem(DEVICE_KEY, deviceId); } catch (e) {}
 
       function save() {
-        try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {}
+        try {
+          var toSave = { signals: store.signals, deviceId: deviceId, view: store.view || null };
+          localStorage.setItem(LS_KEY, JSON.stringify(toSave));
+          localStorage.setItem(DEVICE_KEY, deviceId);
+        } catch (e) {}
+      }
+      // persist deviceId immediately (also clears legacy shared preview on first load of this version)
+      save();
+
+      /* ================= shared API (same-origin) ================= */
+      var API_URL = '/api/signals';
+      var sharedSignals = [];        // server-fetched public signals only (never localStorage)
+      var sharedLoadState = 'idle';  // idle | loading | ok | error
+      var sharedError = '';
+      var publishing = false;
+
+      function normalizeSharedSignal(s) {
+        if (!s || typeof s !== 'object') return null;
+        var lat = parseFloat(s.lat), lng = parseFloat(s.lng);
+        var red = parseFloat(s.red), green = parseFloat(s.green);
+        if (!isFinite(lat) || !isFinite(lng) || !isFinite(red) || !isFinite(green)) return null;
+        var anchor = parseFloat(s.anchor);
+        if (!isFinite(anchor)) anchor = Date.now();
+        var uploaded = parseFloat(s.uploadedAt || s.createdAt || s.updatedAt);
+        return {
+          id: String(s.id != null ? s.id : (s._id != null ? s._id : '')),
+          name: typeof s.name === 'string' && s.name ? s.name.slice(0, 60) : '信号機',
+          lat: lat, lng: lng, red: red, green: green, anchor: anchor,
+          deviceId: typeof s.deviceId === 'string' ? s.deviceId : '',
+          uploadedAt: isFinite(uploaded) ? uploaded : null,
+          sourceId: null
+        };
+      }
+      function parseSignalsPayload(data) {
+        var arr = null;
+        if (Array.isArray(data)) arr = data;
+        else if (data && Array.isArray(data.signals)) arr = data.signals;
+        else if (data && Array.isArray(data.items)) arr = data.items;
+        else if (data && Array.isArray(data.data)) arr = data.data;
+        if (!arr) return null;
+        var out = [];
+        arr.forEach(function (s) { var n = normalizeSharedSignal(s); if (n && n.id) out.push(n); });
+        return out;
+      }
+      async function apiFetchShared() {
+        sharedLoadState = 'loading'; sharedError = '';
+        updateTabCounts();
+        var res = await fetch(API_URL, { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        var list = parseSignalsPayload(data);
+        if (!list) throw new Error('bad payload');
+        sharedSignals = list;
+        sharedLoadState = 'ok';
+        // reconcile local sharedId: if a local signal claims an id not on server, keep id (server is source of truth on next publish it will overwrite)
+        return sharedSignals;
+      }
+      async function fetchSharedSignals(opts) {
+        opts = opts || {};
+        try {
+          await apiFetchShared();
+        } catch (e) {
+          sharedSignals = [];
+          sharedLoadState = 'error';
+          sharedError = '共有サーバーに接続できません';
+          if (opts.toastOnError) toast('共有サーバーに接続できません');
+        }
+        updateTabCounts();
+        if (viewMode === 'shared') { renderList(); refreshMap(true); }
+        else if (sharedLoadState === 'ok') { renderList(); }
+        return sharedLoadState === 'ok';
+      }
+      async function apiPublishSignal(sig) {
+        var body = {
+          name: sig.name, lat: sig.lat, lng: sig.lng,
+          red: sig.red, green: sig.green, anchor: sig.anchor,
+          deviceId: deviceId
+        };
+        if (sig.sharedId) body.id = sig.sharedId;
+        var res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        // server may return the saved signal, {signal:{...}}, or {id}
+        var saved = null;
+        if (data) {
+          if (data.signal) saved = normalizeSharedSignal(data.signal);
+          else if (data.id != null || data.lat != null) saved = normalizeSharedSignal(data);
+          else if (data.data && (data.data.id != null)) saved = normalizeSharedSignal(data.data);
+        }
+        return saved;
+      }
+      async function apiDeleteSignal(id) {
+        var url = API_URL + '/' + encodeURIComponent(String(id)) + '?deviceId=' + encodeURIComponent(deviceId);
+        var res = await fetch(url, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ deviceId: deviceId })
+        });
+        if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
+        return true;
       }
 
       /* ================= helpers ================= */
@@ -517,6 +748,36 @@
       var pickMode = false;
       var pickTargetId = null;       // null = new signal, otherwise signal id being repositioned
       var draft = null;              // editor draft
+      var viewMode = 'local';        // 'local' | 'shared'
+      var sharedDetailId = null;     // shared signal open in the detail sheet
+
+      function activeSignals() { return viewMode === 'shared' ? sharedSignals : store.signals; }
+      function findActive(id) {
+        var found = null;
+        activeSignals().forEach(function (s) { if (s.id === id) found = s; });
+        return found;
+      }
+      function findLocal(id) {
+        var found = null;
+        store.signals.forEach(function (s) { if (s.id === id) found = s; });
+        return found;
+      }
+      function findSharedById(id) {
+        var found = null;
+        sharedSignals.forEach(function (s) { if (String(s.id) === String(id)) found = s; });
+        return found;
+      }
+      // shared entry for a local signal, via the id returned by POST /api/signals
+      function sharedCopyOf(localId) {
+        var sig = findLocal(localId);
+        if (!sig || !sig.sharedId) return null;
+        return findSharedById(sig.sharedId);
+      }
+      function isOwnShared(entry) { return !!entry && !!entry.deviceId && entry.deviceId === deviceId; }
+      function sharedIsStale(entry, sig) {
+        return !!entry && !!sig && (entry.name !== sig.name || entry.lat !== sig.lat || entry.lng !== sig.lng ||
+          entry.red !== sig.red || entry.green !== sig.green);
+      }
 
       /* ================= map projection calibration =================
          The map control does not expose its camera or click coordinates.
@@ -609,7 +870,7 @@
           places.push({ label: '現在地', lat: mePos.lat, lng: mePos.lng });
           placesMeta.push({ kind: 'me' });
         }
-        store.signals.forEach(function (s) {
+        activeSignals().forEach(function (s) {
           places.push({ label: s.name, lat: s.lat, lng: s.lng });
           placesMeta.push({ kind: 'signal', id: s.id });
         });
@@ -628,13 +889,13 @@
           m.className = 'me-dot';
           return m;
         }
-        var sig = null;
-        store.signals.forEach(function (s) { if (s.id === meta.id) sig = s; });
+        var sig = findActive(meta.id);
         var root = document.createElement('div');
-        root.className = 'sig-marker' + (sig && sig.id === selectedId ? ' sel' : '');
+        root.className = 'sig-marker' + (viewMode === 'shared' ? ' shared' : '') + (sig && sig.id === selectedId ? ' sel' : '');
         root.innerHTML =
           '<div class="sig-housing"><span class="lamp red"></span><span class="lamp green"></span></div>' +
           '<div class="sig-count"></div>' +
+          (viewMode === 'shared' ? '<div class="sig-shared-badge">みんな</div>' : '') +
           '<div class="sig-name"></div>';
         if (sig) {
           root.querySelector('.sig-name').textContent = sig.name;
@@ -673,7 +934,8 @@
             var meta = placesMeta[index];
             if (meta && meta.kind === 'signal') {
               selectSignal(meta.id);
-              openEditor(meta.id);
+              if (viewMode === 'shared') openSharedDetail(meta.id);
+              else openEditor(meta.id);
             } else {
               selectSignal(null);
             }
@@ -705,25 +967,110 @@
         }
       }
 
+      function updateTabCounts() {
+        var lc = $('tab-local-count'), sc = $('tab-shared-count');
+        if (lc) lc.textContent = String(store.signals.length);
+        if (sc) sc.textContent = sharedLoadState === 'ok' ? String(sharedSignals.length) : (sharedLoadState === 'loading' ? '…' : '—');
+      }
+
       function renderList() {
         var list = $('sig-list');
         list.innerHTML = '';
         rowEls = {};
-        $('sig-count').textContent = store.signals.length ? store.signals.length + ' 基' : '';
-        if (!store.signals.length) {
+        updateTabCounts();
+        var items = activeSignals();
+        $('panel-title').textContent = viewMode === 'shared' ? 'みんなの信号機' : '自分の信号機';
+        $('panel-foot').textContent = viewMode === 'shared'
+          ? (sharedLoadState === 'error' ? '共有サーバーに接続できません' : sharedLoadState === 'loading' ? '共有サーバーから読み込み中…' : '共有サーバーの公開信号を表示中。タップで詳細、コピーで自分のマップへ')
+          : 'データはこのブラウザに保存されます。公開は信号ごとのボタンから（共有サーバーへ送信）';
+        $('btn-add').style.display = viewMode === 'shared' ? 'none' : '';
+        $('sig-count').textContent = items.length ? items.length + ' 基' : '';
+        if (viewMode === 'shared' && sharedLoadState === 'loading') {
+          var loading = document.createElement('div');
+          loading.className = 'shared-loading';
+          loading.textContent = '共有サーバーから読み込んでいます…';
+          list.appendChild(loading);
+          return;
+        }
+        if (viewMode === 'shared' && sharedLoadState === 'error') {
+          var errBox = document.createElement('div');
+          errBox.className = 'shared-error';
+          errBox.innerHTML = '<strong>共有サーバーに接続できません</strong><p>この環境では /api/signals に接続できないため、みんなのマップは表示できません。公開も行われていません。サーバーが用意された同じドメインで開くと自動で表示されます。</p>';
+          var retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.textContent = '再接続を試す';
+          retryBtn.addEventListener('click', function () { fetchSharedSignals({ toastOnError: true }); });
+          errBox.appendChild(retryBtn);
+          list.appendChild(errBox);
+          return;
+        }
+        if (!items.length) {
           var empty = document.createElement('div');
           empty.className = 'empty';
-          empty.textContent = 'まだ信号機がありません。「＋ 信号を追加」から、地図の好きな場所に置いてみてください。';
+          empty.textContent = viewMode === 'shared'
+            ? '共有サーバーにまだ公開された信号がありません。自分のマップで信号を開いて「みんなのマップに公開する」を押すと、サーバー経由でここに表示されます。'
+            : 'まだ信号機がありません。「＋ 信号を追加」から、地図の好きな場所に置いてみてください。';
           list.appendChild(empty);
           return;
         }
-        store.signals.forEach(function (sig) {
+        items.forEach(function (sig) {
+          if (viewMode === 'shared') {
+            var srow = document.createElement('div');
+            srow.className = 'sig-row' + (sig.id === selectedId ? ' sel' : '');
+            srow.setAttribute('role', 'button');
+            srow.tabIndex = 0;
+            srow.innerHTML =
+              '<span class="row-lamps"><i class="red"></i><i class="green"></i></span>' +
+              '<span class="row-main"><span class="row-name"></span>' +
+              '<span class="row-sub">赤 ' + fmtSec(sig.red) + '秒 ／ 青 ' + fmtSec(sig.green) + '秒' + (isOwnShared(sig) ? ' ・ あなたが公開' : '') + '</span></span>' +
+              '<span class="row-count"><span class="num"></span><small class="next"></small></span>';
+            var copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'row-copy';
+            copyBtn.textContent = 'コピー';
+            copyBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              copySharedToLocal(sig.id);
+            });
+            srow.appendChild(copyBtn);
+            srow.querySelector('.row-name').textContent = sig.name;
+            srow.addEventListener('click', function () {
+              selectSignal(sig.id);
+              openSharedDetail(sig.id);
+            });
+            srow.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSignal(sig.id); openSharedDetail(sig.id); }
+            });
+            list.appendChild(srow);
+            rowEls[sig.id] = {
+              root: srow,
+              red: srow.querySelector('.row-lamps .red'),
+              green: srow.querySelector('.row-lamps .green'),
+              count: srow.querySelector('.row-count .num'),
+              next: srow.querySelector('.row-count .next')
+            };
+            paintSignal(sig, Date.now());
+            return;
+          }
           var row = document.createElement('button');
           row.type = 'button';
           row.className = 'sig-row' + (sig.id === selectedId ? ' sel' : '');
+          var sharedEntry = sharedCopyOf(sig.id);
+          var badge = '';
+          if (sig.sharedId) {
+            if (sharedEntry) {
+              badge = sharedIsStale(sharedEntry, sig)
+                ? '<span class="row-badge stale">公開中・変更あり</span>'
+                : '<span class="row-badge">公開中</span>';
+            } else if (sharedLoadState === 'ok') {
+              badge = '<span class="row-badge stale">公開IDあり・未確認</span>';
+            } else {
+              badge = '<span class="row-badge">公開済み</span>';
+            }
+          }
           row.innerHTML =
             '<span class="row-lamps"><i class="red"></i><i class="green"></i></span>' +
-            '<span class="row-main"><span class="row-name"></span>' +
+            '<span class="row-main"><span class="row-name"></span>' + badge +
             '<span class="row-sub">赤 ' + fmtSec(sig.red) + '秒 ／ 青 ' + fmtSec(sig.green) + '秒</span></span>' +
             '<span class="row-count"><span class="num"></span><small class="next"></small></span>';
           row.querySelector('.row-name').textContent = sig.name;
@@ -769,7 +1116,15 @@
 
       function tick() {
         var now = Date.now();
-        store.signals.forEach(function (s) { paintSignal(s, now); });
+        activeSignals().forEach(function (s) { paintSignal(s, now); });
+        if (sharedDetailId && $('shared-back').classList.contains('show')) {
+          var sh = findSharedById(sharedDetailId);
+          if (sh) {
+            var sph = phaseAt(sh, now);
+            $('sh-lamp-red').classList.toggle('on', sph.color === 'red');
+            $('sh-lamp-green').classList.toggle('on', sph.color === 'green');
+          }
+        }
         if (measure.step === 1 || measure.step === 2) {
           var el = (now - measure.lastTap) / 1000;
           $('measure-live').innerHTML = el.toFixed(1) + ' <small>秒 経過</small>';
@@ -795,8 +1150,7 @@
         $('numeric-box').style.display = mode === 'numeric' ? 'block' : 'none';
         $('measure-box').classList.toggle('show', mode === 'measure');
         if (mode === 'measure' && measure.step === 0 && draft.id) {
-          var sig = null;
-          store.signals.forEach(function (s) { if (s.id === draft.id) sig = s; });
+          var sig = findLocal(draft.id);
           if (sig) paintMeasureLamps(phaseAt(sig, Date.now()).color);
         }
       }
@@ -999,6 +1353,227 @@
         toast('今この瞬間から「青」で合わせました');
       });
 
+      /* ================= shared map (みんなのマップ) — server API only ================= */
+      function localIsStaleVsShared(sig) {
+        if (!sig || !sig.sharedId) return false;
+        var entry = findSharedById(sig.sharedId);
+        if (!entry) return false;
+        return entry.name !== sig.name || entry.lat !== sig.lat || entry.lng !== sig.lng || entry.red !== sig.red || entry.green !== sig.green || entry.anchor !== sig.anchor;
+      }
+      function updateShareBox() {
+        var btn = $('btn-share-toggle'), status = $('share-status');
+        if (!draft || !draft.id) {
+          status.textContent = '保存した信号だけを、選んで共有サーバーに公開できます。まず「保存する」を押してから、もう一度開いて公開してください。';
+          btn.style.display = 'none';
+          return;
+        }
+        btn.style.display = '';
+        btn.disabled = !!publishing;
+        var sig = findLocal(draft.id);
+        btn.classList.remove('unshare');
+        if (publishing) {
+          status.innerHTML = '共有サーバーに送信中…';
+          btn.textContent = '送信中…';
+          return;
+        }
+        if (sharedLoadState === 'error' && sig && sig.sharedId) {
+          status.innerHTML = 'この信号には公開IDがありますが、<b>共有サーバーに接続できません</b>。現在の公開状態は確認できません。';
+          btn.textContent = '↻ 再公開を試す（サーバーへ送信）';
+          return;
+        }
+        if (!sig || !sig.sharedId) {
+          if (sharedLoadState === 'error') {
+            status.innerHTML = 'この信号はまだ<b>未公開</b>です。<b>共有サーバーに接続できません</b> — この環境では公開できません。';
+          } else {
+            status.innerHTML = 'この信号はまだ<b>未公開</b>です。自分のマップだけにあります。公開すると共有サーバー（/api/signals）に送信されます。';
+          }
+          btn.textContent = '↑ みんなのマップに公開する';
+        } else if (localIsStaleVsShared(sig)) {
+          status.innerHTML = '<b>公開中</b>ですが、自分のマップ側に変更があります。再公開すると、公開IDとdeviceIdを送ってサーバー側を上書き更新します。';
+          btn.textContent = '↻ 変更を再公開する';
+        } else {
+          status.innerHTML = '<b>公開中</b>です（公開ID: <span style="font-family:var(--mono);">' + esc(String(sig.sharedId)) + '</span>）。みんなのマップは共有サーバーから取得して表示します。';
+          btn.textContent = '公開を取り消す';
+          btn.classList.add('unshare');
+        }
+      }
+
+      $('btn-share-toggle').addEventListener('click', async function () {
+        if (!draft || !draft.id || publishing) return;
+        var sig = findLocal(draft.id);
+        if (!sig) { toast('先に保存してください'); return; }
+        var isPublished = !!sig.sharedId;
+        var entry = sig.sharedId ? findSharedById(sig.sharedId) : null;
+        var isStale = localIsStaleVsShared(sig);
+        // Unpublish path: published and not stale -> DELETE
+        if (isPublished && !isStale && entry) {
+          publishing = true; updateShareBox();
+          try {
+            await apiDeleteSignal(sig.sharedId);
+            var oldId = sig.sharedId;
+            sig.sharedId = null;
+            save();
+            sharedSignals = sharedSignals.filter(function (s) { return String(s.id) !== String(oldId); });
+            if (sharedLoadState !== 'error') sharedLoadState = 'ok';
+            toast('みんなのマップへの公開を取り消しました');
+            await fetchSharedSignals({});
+          } catch (e) {
+            toast('共有サーバーに接続できません。公開を取り消せませんでした');
+            var st = $('share-status');
+            if (st) st.innerHTML = '<b>共有サーバーに接続できません。</b>公開の取り消しは行われていません。接続できる環境で再度お試しください。';
+            $('btn-share-toggle').textContent = '公開を取り消す';
+            $('btn-share-toggle').classList.add('unshare');
+            publishing = false;
+            return;
+          }
+          publishing = false;
+          updateShareBox();
+          renderList();
+          return;
+        }
+        // Publish / re-publish path: POST (with id+deviceId when re-publishing)
+        publishing = true; updateShareBox();
+        try {
+          var wasUpdate = isPublished;
+          var saved = await apiPublishSignal(sig);
+          if (saved && saved.id) {
+            sig.sharedId = String(saved.id);
+          } else if (!sig.sharedId) {
+            // Server accepted but returned no id: refetch and try to match own entry
+            var okFetch = await fetchSharedSignals({});
+            if (okFetch) {
+              var match = null;
+              sharedSignals.forEach(function (s) {
+                if (s.deviceId === deviceId && s.name === sig.name && s.lat === sig.lat && s.lng === sig.lng && s.red === sig.red && s.green === sig.green) match = s;
+              });
+              if (match) sig.sharedId = String(match.id);
+            }
+            if (!sig.sharedId) {
+              // Do not fake an id; tell the user honestly but POST succeeded per server response.
+              // Keep unmarked so next open can retry / reconcile via GET.
+              toast(wasUpdate ? 'サーバーへ送信しました（ID未返却のため再取得してください）' : 'サーバーへ送信しました');
+              publishing = false;
+              updateShareBox();
+              renderList();
+              return;
+            }
+          }
+          save();
+          toast(wasUpdate ? '変更をみんなのマップに再公開しました' : 'みんなのマップに公開しました');
+          await fetchSharedSignals({});
+        } catch (e) {
+          toast('共有サーバーに接続できません。公開できませんでした');
+          publishing = false;
+          // Honest status: not published via this attempt
+          var st2 = $('share-status');
+          if (st2) st2.innerHTML = '<b>共有サーバーに接続できません。</b>公開は行われていません。このプレビューなどAPIのない環境では公開できません。同じドメインに /api/signals がある環境でお試しください。';
+          var b2 = $('btn-share-toggle');
+          if (b2) { b2.disabled = false; b2.textContent = sig.sharedId ? '↻ 再公開を試す（サーバーへ送信）' : '↑ みんなのマップに公開する'; b2.classList.remove('unshare'); }
+          return;
+        }
+        publishing = false;
+        updateShareBox();
+        renderList();
+      });
+
+      function setViewMode(mode) {
+        if (viewMode === mode && mode === 'local') return;
+        var sameShared = (viewMode === mode && mode === 'shared');
+        viewMode = mode;
+        if (sameShared) { fetchSharedSignals({}); return; }
+        if (pickMode) exitPickMode();
+        closeEditor();
+        closeSharedDetail();
+        selectedId = null;
+        $('tab-local').classList.toggle('on', mode === 'local');
+        $('tab-local').setAttribute('aria-selected', mode === 'local' ? 'true' : 'false');
+        $('tab-shared').classList.toggle('on', mode === 'shared');
+        $('tab-shared').classList.toggle('shared-on', mode === 'shared');
+        $('tab-shared').setAttribute('aria-selected', mode === 'shared' ? 'true' : 'false');
+        renderList();
+        refreshMap(true);
+        if (mode === 'shared') {
+          // Always fetch fresh from the shared server when opening みんなのマップ
+          fetchSharedSignals({});
+        }
+      }
+      $('tab-local').addEventListener('click', function () { setViewMode('local'); });
+      $('tab-shared').addEventListener('click', function () { setViewMode('shared'); });
+
+      function fmtDate(ms) {
+        if (!isFinite(ms) || ms == null) return '—';
+        var d = new Date(ms);
+        return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+      }
+
+      function openSharedDetail(id) {
+        var sig = findSharedById(id);
+        if (!sig) return;
+        sharedDetailId = id;
+        $('shared-title').textContent = sig.name;
+        $('shared-coords').textContent = '緯度 ' + sig.lat.toFixed(6) + ' ／ 経度 ' + sig.lng.toFixed(6) + (isOwnShared(sig) ? ' ／ あなたが公開した信号' : '');
+        $('shared-red').textContent = fmtSec(sig.red) + '秒';
+        $('shared-green').textContent = fmtSec(sig.green) + '秒';
+        $('shared-cycle').textContent = fmtSec(sig.red + sig.green) + '秒';
+        $('shared-date').textContent = sig.uploadedAt ? fmtDate(sig.uploadedAt) : '—';
+        $('btn-shared-remove').style.display = isOwnShared(sig) ? '' : 'none';
+        $('btn-shared-remove').disabled = false;
+        $('btn-shared-remove').textContent = '公開を取り消す';
+        $('shared-back').classList.add('show');
+        tick();
+      }
+      function closeSharedDetail() {
+        sharedDetailId = null;
+        $('shared-back').classList.remove('show');
+      }
+      $('btn-shared-close').addEventListener('click', closeSharedDetail);
+      $('shared-back').addEventListener('click', function (e) { if (e.target === this) closeSharedDetail(); });
+
+      function copySharedToLocal(sharedId) {
+        var sig = findSharedById(sharedId);
+        if (!sig) return;
+        var newId = uid();
+        store.signals.push({
+          id: newId, name: sig.name, lat: sig.lat, lng: sig.lng,
+          red: sig.red, green: sig.green, anchor: sig.anchor, sharedId: null
+        });
+        save();
+        closeSharedDetail();
+        toast('自分のマップにコピーしました');
+        setViewMode('local');
+        renderList();
+        refreshMap(true);
+        selectSignal(newId);
+      }
+      $('btn-shared-copy').addEventListener('click', function () {
+        if (sharedDetailId) copySharedToLocal(sharedDetailId);
+      });
+      $('btn-shared-remove').addEventListener('click', async function () {
+        if (!sharedDetailId) return;
+        var entry = findSharedById(sharedDetailId);
+        if (!entry || !isOwnShared(entry)) { toast('自分の投稿だけ取り消せます'); return; }
+        var btn = $('btn-shared-remove');
+        btn.disabled = true; btn.textContent = '取り消し中…';
+        try {
+          await apiDeleteSignal(sharedDetailId);
+        } catch (e) {
+          toast('共有サーバーに接続できません。取り消せませんでした');
+          btn.disabled = false; btn.textContent = '公開を取り消す';
+          return;
+        }
+        var removedId = sharedDetailId;
+        // clear local link if any
+        store.signals.forEach(function (s) { if (s.sharedId && String(s.sharedId) === String(removedId)) s.sharedId = null; });
+        save();
+        sharedSignals = sharedSignals.filter(function (s) { return String(s.id) !== String(removedId); });
+        if (selectedId === removedId) selectedId = null;
+        closeSharedDetail();
+        renderList();
+        refreshMap(true);
+        toast('公開を取り消しました');
+        fetchSharedSignals({});
+      });
+
       function openEditor(id, preset) {
         var sig = null;
         if (id) store.signals.forEach(function (s) { if (s.id === id) sig = s; });
@@ -1026,12 +1601,12 @@
         $('f-name').value = draft.name;
         $('f-red').value = draft.red;
         $('f-green').value = draft.green;
-        syncTimeline();
         $('editor-coords').textContent = '緯度 ' + draft.lat.toFixed(6) + ' ／ 経度 ' + draft.lng.toFixed(6);
         tlScale = tlScaleFor(draft.red + draft.green);
         syncTimeline();
         resetMeasure();
         setTab('numeric');
+        updateShareBox();
         editorOpen = true;
         $('editor-back').classList.add('show');
       }
@@ -1063,7 +1638,7 @@
           savedId = uid();
           store.signals.push({
             id: savedId, name: name, lat: draft.lat, lng: draft.lng,
-            red: secs.red, green: secs.green, anchor: draft.anchor
+            red: secs.red, green: secs.green, anchor: draft.anchor, sharedId: null
           });
           needRemount = true;
         }
@@ -1079,9 +1654,11 @@
         toast('保存しました');
       });
 
-      $('btn-delete').addEventListener('click', function () {
+      $('btn-delete').addEventListener('click', async function () {
         if (!draft || !draft.id) return;
         var id = draft.id;
+        var target = findLocal(id);
+        var sharedIdToDelete = target && target.sharedId ? target.sharedId : null;
         store.signals = store.signals.filter(function (s) { return s.id !== id; });
         if (selectedId === id) selectedId = null;
         save();
@@ -1089,6 +1666,16 @@
         renderList();
         refreshMap(true);
         toast('削除しました');
+        if (sharedIdToDelete) {
+          try {
+            await apiDeleteSignal(sharedIdToDelete);
+            sharedSignals = sharedSignals.filter(function (s) { return String(s.id) !== String(sharedIdToDelete); });
+            updateTabCounts();
+            toast('共有サーバーの公開も取り消しました');
+          } catch (e) {
+            toast('自分の信号は削除しましたが、共有サーバーに接続できず公開取り消しはできませんでした');
+          }
+        }
       });
 
       $('btn-reposition').addEventListener('click', function () {
@@ -1213,11 +1800,17 @@
                 name: typeof s.name === 'string' && s.name ? s.name.slice(0, 30) : '信号機',
                 lat: clamp(lat, -85, 85), lng: clamp(lng, -180, 180),
                 red: clamp(red, 1, 3600), green: clamp(green, 1, 3600),
-                anchor: isFinite(parseFloat(s.anchor)) ? parseFloat(s.anchor) : Date.now()
+                anchor: isFinite(parseFloat(s.anchor)) ? parseFloat(s.anchor) : Date.now(),
+                sharedId: (typeof s.sharedId === 'string' && s.sharedId) ? s.sharedId : (s.sharedId != null ? String(s.sharedId) : null)
               });
             });
             store.signals = clean;
             selectedId = null;
+            if (viewMode !== 'local') {
+              viewMode = 'local';
+              $('tab-local').classList.add('on');
+              $('tab-shared').classList.remove('on', 'shared-on');
+            }
             save();
             $('data-back').classList.remove('show');
             renderList();
@@ -1243,8 +1836,17 @@
           return;
         }
         wipeArmed = false;
+        var publishedIds = [];
+        store.signals.forEach(function (s) { if (s.sharedId) publishedIds.push(s.sharedId); });
         store.signals = [];
         selectedId = null;
+        // Best-effort: try to unpublish own shared entries on the server (local wipe already done)
+        publishedIds.forEach(function (pid) {
+          apiDeleteSignal(pid).then(function () {
+            sharedSignals = sharedSignals.filter(function (s) { return String(s.id) !== String(pid); });
+            updateTabCounts();
+          }).catch(function () { /* server unreachable: local wipe only, do not claim server deletion */ });
+        });
         save();
         $('data-back').classList.remove('show');
         renderList();
@@ -1255,6 +1857,9 @@
       /* ================= init ================= */
       var hadStoredView = !!store.view;
       renderList();
+      // Background probe of the shared server so tab count / publish state are honest.
+      // Failure here is expected in preview (no /api/signals) and is shown as 接続できません in みんなのマップ.
+      fetchSharedSignals({});
       if (hadStoredView) {
         mountMap(view);
       } else if (navigator.geolocation) {
